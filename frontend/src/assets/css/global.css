@@ -1,0 +1,179 @@
+:root {
+    --workspace-ink: #242729;
+    --workspace-muted: #5e6468;
+    --workspace-line: #e8eaec;
+    --workspace-accent: #2c3135;
+    --workspace-accent-soft: #eceff1;
+    --workspace-rail: #eff4f9;
+    --workspace-sidebar: #f9fbfd;
+    --sidebar-selected: #e4e9ed;
+    --workspace-canvas: #fafbfc;
+    --workspace-paper: #fff;
+    --workspace-raised: #f6f7f8;
+    --chat-bubble-fill: #e8f3fe;
+    --chat-bubble-ink: #193653;
+
+    --el-bg-color: var(--workspace-paper);
+    --el-bg-color-page: var(--workspace-canvas);
+    --el-text-color-primary: var(--workspace-ink);
+    --el-text-color-regular: #41474b;
+    --el-text-color-secondary: var(--workspace-muted);
+    --el-text-color-placeholder: #72797e;
+    --el-border-color: #d9dee2;
+    --el-border-color-light: var(--workspace-line);
+    --el-border-color-lighter: #eef0f2;
+    --el-fill-color: var(--workspace-accent-soft);
+    --el-fill-color-light: var(--workspace-raised);
+    --el-fill-color-lighter: var(--workspace-canvas);
+}
+
+:root[data-theme='pine'] {
+    --workspace-ink: #26332e;
+    --workspace-muted: #52675d;
+    --workspace-line: #d8e4dd;
+    --workspace-accent: #32604e;
+    --workspace-accent-soft: #e2eee7;
+    --workspace-rail: #dfe9e2;
+    --workspace-sidebar: #f0f5f1;
+    --sidebar-selected: #d9e6de;
+    --workspace-canvas: #f5f8f6;
+    --workspace-paper: #fcfdfc;
+    --workspace-raised: #f0f5f1;
+    --chat-bubble-fill: var(--workspace-accent-soft);
+    --chat-bubble-ink: var(--workspace-ink);
+
+    --el-color-primary: var(--workspace-accent);
+    --el-color-primary-rgb: 50, 96, 78;
+    --el-color-primary-dark-2: #284d3e;
+    --el-color-primary-light-3: #709083;
+    --el-color-primary-light-5: #99b0a7;
+    --el-color-primary-light-7: #c2cfca;
+    --el-color-primary-light-8: #d6dfdc;
+    --el-color-primary-light-9: #ebefed;
+    --el-bg-color-overlay: var(--workspace-paper);
+    --el-text-color-regular: #41534a;
+    --el-text-color-placeholder: #687c71;
+    --el-border-color: #cad9d0;
+    --el-border-color-lighter: #e4ece7;
+}
+
+:root[data-theme='teal'] {
+    --workspace-ink: #243538;
+    --workspace-muted: #5e7072;
+    --workspace-line: #e1e9e5;
+    --workspace-accent: #2c626b;
+    --workspace-accent-soft: #edf4f1;
+    --workspace-rail: #466b71;
+    --rail-link-color: #eef6f4;
+    --rail-selected: #e8f3ef;
+    --workspace-sidebar: #f5f8f6;
+    --sidebar-selected: #edf4f1;
+    --workspace-canvas: #f5f8f6;
+    --workspace-paper: #fff;
+    --workspace-raised: #f5f8f6;
+    --chat-bubble-fill: #e5f1ed;
+    --chat-bubble-ink: #184449;
+    --chat-composer-line: #d7e4df;
+    --chat-disabled-action: #edf4f1;
+    --chat-disabled-action-ink: #5e7072;
+
+    --el-color-primary: var(--workspace-accent);
+    --el-color-primary-rgb: 44, 98, 107;
+    --el-color-primary-dark-2: #234e56;
+    --el-color-primary-light-3: #6b9197;
+    --el-color-primary-light-5: #96b1b5;
+    --el-color-primary-light-7: #c0d0d3;
+    --el-color-primary-light-8: #d5e0e1;
+    --el-color-primary-light-9: var(--workspace-accent-soft);
+    --el-text-color-regular: #455b5e;
+    --el-border-color: var(--chat-composer-line);
+    --el-border-color-lighter: #edf4f1;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+html,
+body,
+#app {
+    width: 100%;
+    min-height: 100%;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: 'Microsoft YaHei', sans-serif;
+    font-size: 14px;
+    color: var(--workspace-ink);
+    background-color: var(--workspace-canvas);
+}
+
+h1,
+h2,
+h3,
+p {
+    margin: 0;
+}
+
+a {
+    color: inherit;
+    text-decoration: none;
+}
+
+.el-table {
+    --el-table-header-bg-color: var(--workspace-raised);
+    --el-table-border-color: var(--workspace-line);
+}
+
+.page-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+}
+
+.business-user {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    color: var(--workspace-muted);
+    font-size: 13px;
+}
+.business-filters {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+.business-filters .el-form-item {
+    margin-right: 0;
+    margin-bottom: 10px;
+}
+.business-filters .el-select {
+    width: 205px;
+}
+.business-filters .el-date-editor {
+    width: 160px;
+}
+.business-alert {
+    margin-bottom: 14px;
+}
+.business-hint {
+    color: var(--workspace-muted);
+    font-size: 13px;
+    line-height: 1.6;
+    margin: 10px 0;
+}
+.business-pagination {
+    display: flex;
+    justify-content: flex-end;
+    margin-top: 16px;
+    overflow-x: auto;
+}
+.business-details {
+    margin-bottom: 16px;
+}
+.empty-value {
+    color: var(--workspace-muted);
+}

@@ -1,0 +1,30 @@
+{
+  "companies": [
+    {"id": "D001", "name": "晴川设计"},
+    {"id": "D002", "name": "松岭科技"}
+  ],
+  "users": [
+    {"id": "demo-admin", "name": "演示管理员", "role": "admin", "permissions": {
+      "D001": ["invoice.read", "invoice.edit", "invoice.followup", "bank.read", "close_task.read", "close_task.run", "close_task.cancel", "rules.read", "rules.manage"],
+      "D002": ["invoice.read", "invoice.edit", "invoice.followup", "bank.read", "close_task.read", "close_task.run", "close_task.cancel", "rules.read", "rules.manage"]
+    }},
+    {"id": "demo-reader", "name": "演示查看员", "role": "user", "permissions": {
+      "D002": ["invoice.read", "bank.read", "rules.read"]
+    }}
+  ],
+  "invoices": [
+    {"company_id": "D001", "invoice_no": "INV-101", "invoice_date": "2026-09-05", "seller_name": "海盐办公", "item_name": "会议用品", "total_amount": "1200.00", "purpose": null, "remark": "九月项目例会"},
+    {"company_id": "D001", "invoice_no": "INV-102", "invoice_date": "2026-09-12", "seller_name": "云帆印务", "item_name": "样册印刷", "total_amount": "680.00", "purpose": null, "remark": null},
+    {"company_id": "D001", "invoice_no": "INV-103", "invoice_date": "2026-09-19", "seller_name": "青屿信息", "item_name": "软件服务", "total_amount": "2600.00", "purpose": "设计软件订阅", "remark": null},
+    {"company_id": "D001", "invoice_no": "INV-104", "invoice_date": "2026-10-03", "seller_name": "海盐办公", "item_name": "文具", "total_amount": "1180.00", "purpose": null, "remark": null},
+    {"company_id": "D002", "invoice_no": "INV-101", "invoice_date": "2026-09-06", "seller_name": "青屿信息", "item_name": "运维服务", "total_amount": "850.00", "purpose": null, "remark": "演示只读"},
+    {"company_id": "D002", "invoice_no": "INV-201", "invoice_date": "2026-09-16", "seller_name": "云帆印务", "item_name": "培训材料", "total_amount": "320.00", "purpose": "内部培训", "remark": null}
+  ],
+  "bank_transactions": [
+    {"company_id": "D001", "transaction_no": "TX-101", "transaction_date": "2026-09-05", "direction": "支出", "amount": "1200.00", "counterparty_name": "海盐办公", "remark": "会议用品"},
+    {"company_id": "D001", "transaction_no": "TX-102", "transaction_date": "2026-09-14", "direction": "收入", "amount": "8600.00", "counterparty_name": "河畔文化", "remark": "项目服务款"},
+    {"company_id": "D001", "transaction_no": "TX-103", "transaction_date": "2026-10-09", "direction": "收入", "amount": "4500.00", "counterparty_name": "河畔文化", "remark": "项目尾款"},
+    {"company_id": "D002", "transaction_no": "TX-101", "transaction_date": "2026-09-10", "direction": "支出", "amount": "850.00", "counterparty_name": "青屿信息", "remark": "运维"},
+    {"company_id": "D002", "transaction_no": "TX-201", "transaction_date": "2026-09-22", "direction": "收入", "amount": "6200.00", "counterparty_name": "栖岸教育", "remark": "软件项目阶段款"}
+  ]
+}

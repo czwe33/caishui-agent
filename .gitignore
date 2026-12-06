@@ -1,0 +1,35 @@
+# 本地配置与凭据
+.env
+.env.*
+!.env.example
+
+# Python / Node 运行环境
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ruff_cache/
+node_modules/
+dist/
+
+# 官方附件不默认向公开仓库分发
+/materials/
+/赛题要求/
+/deliverables/
+/赛题二czwe.mp4
+/docs/
+/AGENTS.md
+/设计说明.md
+/.vscode/
+
+# 本地业务数据与中间产物
+backend/data/
+backend/uploads/
+*.db
+*.sqlite3
+work/
+tmp/
+output/
+logs/
+.DS_Store
