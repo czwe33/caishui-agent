@@ -21,27 +21,58 @@ flowchart LR
 
 - **Agent 编排**　主图根据工具结果推进任务，发票缺项由专用子图检查。主 Agent 按能力描述分派，子 Agent 独立运行，通过结构化交接产物回传结果。Agent、工具、Skill 和知识范围可以配置。
 - **业务授权**　管理页与 Agent 共用业务服务。查询和写入都按当前账号、目标企业和操作类型校验。
-- **资料处理**　程序读取 Excel、Word、PDF 中的原生内容，OCR 识别扫描内容和图片中的文字，转录为 Markdown 并保留来源定位。用户资料按上传账号隔离。
 - **任务恢复**　模型运行中可以暂停、继续或追加要求。检查点保存执行进度，业务写入通过操作回执核实是否提交。
 
-### RAG · 基于元数据过滤的父子文档检索
+### 财税资料处理
 
-一份 Markdown 规则是一个父文档，正文按段落建立子文档索引。父、子文档分别存放在两个 Chroma 集合中，子段落用 `parent_rule_id` 指回完整规则。
+用户在对话中上传 Excel、Word 或 PDF。Agent 按任务读取需要的部分，转录内容可回查原件。
 
 ```mermaid
 flowchart LR
-    Q[规则问题及企业和业务日期] --> A[校验企业规则查看权限]
-    A --> F["按企业、日期、启用状态和 Agent 知识范围筛选父规则"]
-    F --> C[仅在候选父规则的子段落中做向量排序]
-    C --> P[按段落命中顺序去重并回取父文档]
-    P --> R[规则全文与来源文件名]
+    subgraph Process[处理流程]
+        direction TB
+        Extract["内容提取<br/>程序读取原生文字和表格<br/>OCR 识别扫描页和图片"]
+        Convert["Markdown 转录<br/>合并程序读取和 OCR 识别的内容"]
+        Save["分段保存<br/>每段保留对应的来源位置"]
+        Extract --> Convert --> Save
+    end
+    subgraph Source[来源回查]
+        direction TB
+        File["定位原件<br/>按文件编号找到上传资料"]
+        Position["定位原文<br/>按页码、正文块或单元格范围回查"]
+        File --> Position
+    end
+    Process --> Source
+    classDef stage fill:#dce9f4,stroke:#005a8a,color:#17354a
+    classDef keyStep fill:#005a8a,stroke:#005a8a,color:#ffffff
+    class Extract,Save,File,Position stage
+    class Convert keyStep
 ```
 
-- **先判适用性**。后端用 `company_ids`、`effective_from` 和 `enabled` 过滤，再应用 Agent 已配置的知识范围。同一规则编号取业务日期内最近生效的记录。
-- **再匹配问题**。默认 `passage` 策略对候选段落排序，返回命中的完整规则。比如问「发票备注能代替用途吗」，可以命中对应条款，同时让模型看到规则全文中的金额门槛和适用条件。
-- **按任务选入口**。回答具体规则问题时调用 `search_tax_docs`。做发票缺项检查时，`get_tax_rules` 直接读取指定企业和日期的全部适用规则，供子图提取检查条件。两条入口共用适用性过滤。
+### RAG · 基于元数据过滤的父子文档检索
 
-[规则索引与检索实现](backend/app/services/kb_service.py)
+完整规则是父文档，规则段落是子文档。系统先确定哪些规则适用，再按任务决定怎样读取。
+
+```mermaid
+flowchart LR
+    subgraph Filter[适用性过滤]
+        direction TB
+        Scope["确定业务范围<br/>企业与业务日期"]
+        Eligible["筛选规则<br/>启用状态、生效日期与可查范围"]
+        Latest["确定适用规则<br/>同一规则取最近生效的记录"]
+        Scope --> Eligible --> Latest
+    end
+    subgraph Read[规则读取路径]
+        direction TB
+        Check["发票缺项检查<br/>读取所有适用规则全文<br/>提取必填字段和金额条件"]
+        Search["自然语言问规则<br/>匹配相关段落<br/>返回完整规则及出处"]
+    end
+    Filter --> Read
+    classDef stage fill:#dce9f4,stroke:#005a8a,color:#17354a
+    classDef keyStep fill:#005a8a,stroke:#005a8a,color:#ffffff
+    class Scope,Eligible,Check,Search stage
+    class Latest keyStep
+```
 
 ### 上下文管理与四层记忆
 
