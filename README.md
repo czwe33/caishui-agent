@@ -55,23 +55,11 @@ flowchart LR
 
 ```mermaid
 flowchart LR
-    subgraph Filter[适用性过滤]
-        direction TB
-        Scope["确定业务范围<br/>企业与业务日期"]
-        Eligible["筛选规则<br/>启用状态、生效日期与可查范围"]
-        Latest["确定适用规则<br/>同一规则取最近生效的记录"]
-        Scope --> Eligible --> Latest
-    end
-    subgraph Read[规则读取路径]
-        direction TB
-        Check["发票缺项检查<br/>读取所有适用规则全文<br/>提取必填字段和金额条件"]
-        Search["自然语言问规则<br/>匹配相关段落<br/>返回完整规则及出处"]
-    end
-    Filter --> Read
-    classDef stage fill:#dce9f4,stroke:#005a8a,color:#17354a
-    classDef keyStep fill:#005a8a,stroke:#005a8a,color:#ffffff
-    class Scope,Eligible,Check,Search stage
-    class Latest keyStep
+    Q[规则问题及企业和业务日期] --> A[校验企业规则查看权限]
+    A --> F["按企业、日期、启用状态和 Agent 知识范围筛选父规则"]
+    F --> C[仅在候选父规则的子段落中做向量排序]
+    C --> P[按段落命中顺序去重并回取父文档]
+    P --> R[规则全文与来源文件名]
 ```
 
 ### 上下文管理与四层记忆
